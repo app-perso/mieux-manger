@@ -61,6 +61,7 @@ Trois onglets : **Semaine, Idées, Progrès**.
 - Qualité de l'alimentation lisible (légumes, protéines, sodas, plaisirs, plats maison), sans score opaque.
 - Cuisiner n'est jamais pénalisé : chaque recette fait avancer le parcours.
 - Les valeurs sont affichées comme des estimations (« ≈ »).
+- **Jauges rapportées aux repas notés** : un repas non noté ne fait jamais baisser une jauge. Repère légumes et fruits réparti 1 au petit-déj, 2 au déjeuner, 2 au dîner ; protéines 1 par repas principal ; féculents 1 par repas ; sucre : maximum par jour × jours écoulés de la semaine.
 - **Repères des jauges** (réglables), alignés sur les recommandations de santé publique (PNNS / Santé publique France, OMS), adaptés à un sportif à gros appétit : légumes et fruits ≥ 5 portions par jour ; une source de protéines à chaque repas principal ; un féculent à chaque repas (sans plafond, besoin accru du sportif) ; sucre ajouté : rester sous environ 50 g par jour (moins de 10 % de l'énergie, OMS).
 
 ### Estimation du sucre ajouté (décision étape 1)
@@ -68,8 +69,9 @@ Ciqual et Open Food Facts donnent surtout le sucre total. Estimation selon la so
 1. Recettes maison : somme exacte des sucres ajoutés des ingrédients (sucre, miel, sirops, chocolat…) divisée par les portions.
 2. Plaisirs achetés : valeur fixe par type (ex. canette de soda ≈ 35 g, pain au chocolat ≈ 10 g), modifiable.
 3. Aliments de base (Ciqual) : fruits, légumes, lait et yaourt nature = 0 g ajouté (sucres naturels).
-4. Produits Open Food Facts : valeur « sucres ajoutés » si fournie ; sinon 0 si aucun sucre dans les ingrédients ; sinon sucre total moins la part naturelle typique de la catégorie.
+4. Produits emballés : estimation d'après leur nom (dictionnaire), pas de scan.
 5. Saisie manuelle en secours.
+6. Dessert sucré noté avec un repas (≥ 12 g) : proposé comme plaisir (acheté = 1, fait maison = ½) ; son sucre passe alors dans la liste des plaisirs, sans double compte.
 
 ## 4. Photos
 - Recettes de départ : vraies photos libres de droits, **de bonne qualité** (vérifiées une à une), enregistrées dans le dépôt avec leur crédit. Si aucune photo libre n'est assez belle : proposer une autre solution avant de l'utiliser.
@@ -81,11 +83,13 @@ Ciqual et Open Food Facts donnent surtout le sucre total. Estimation selon la so
 - Adresse : `https://app-perso.github.io/mieux-manger/` (même domaine que l'appli trail).
 - Base IndexedDB nommée **`mon-assiette`** (distincte de `appli-trail`), clés de stockage préfixées.
 - Export / import d'une sauvegarde JSON (photos incluses), rappel de sauvegarde au bout de 7 jours.
-- Sucre : table Ciqual (ANSES, Licence Ouverte) pour un extrait d'aliments de base intégré à l'appli, Open Food Facts pour les produits emballés, saisie manuelle en secours.
+- Sucre : dictionnaire de plats et d'aliments intégré à l'appli (ordres de grandeur Ciqual / PNNS), saisie manuelle en secours (bouton « Corriger »).
+- **Pas de scan de code-barres** (décision étape 1, option A) : le sucre des produits emballés est estimé à partir des mots (« céréales chocolatées »). Open Food Facts n'est pas utilisé pour l'instant.
+- Mots inconnus : l'appli demande ce que c'est (plat complet, légumes, protéines, féculent, sucré, rien de tout ça) et s'en souvient (« mots appris », modifiables dans les Réglages).
 
 ## 6. Étapes
 1. Plan et points ouverts, sans coder — **fait**.
-2. Fondations et écran Semaine (repas en quelques mots, jauges, plaisirs).
+2. Fondations et écran Semaine (repas en quelques mots, jauges, plaisirs). Les « prochains repas proposés » arrivent avec les recettes (étape 3).
 3. Idées et fiches recettes.
 4. Progrès et carnet.
-5. Produits emballés (Open Food Facts), sauvegarde et finitions.
+5. Sauvegarde, rappel et finitions.
